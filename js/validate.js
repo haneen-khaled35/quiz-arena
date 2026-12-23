@@ -1,19 +1,48 @@
 // validate.js - pure validation functions (Lecture 9)
-// Each function returns "" when the value is valid, otherwise the exact message from the brief.
 import { MIN_QUESTION_LENGTH } from "./config.js";
 
-export function validateQuestionText(text) {
-  throw new Error("TODO: validateQuestionText");
+export function validateQuestionText(text){
+  if (typeof text !== "string"){
+    return "Question text must be a string.";
+  }
 }
-
+  const trimmed = text.trim();
+  if (trimmed.length ===0){
+    return "Question text is required.";
+  }
+  if (trimmed.length < MIN_QUESTION_LENGTH){
+    return'Question must be at least ${MIN_QUESTION_LENGTH} characters.';
+  }
+   return"";
 export function validateOptions(options) {
-  throw new Error("TODO: validateOptions");
-}
+  if ( !Array.isArray(options) || options.length <2){
 
-export function validateAnswer(answerIndex, options) {
-  throw new Error("TODO: validateAnswer");
+    return "At least two options are reqired.";
+  }const cleaned = options.map (( opt) => (typeof opt ==="string" ? opt.trim() : ""));
+  if (cleaned.some((opt) => opt.length === 0)){
+    return "Options must be unique.";
+  }
+  return "";
 }
+export function validateAnswer(answer, options =[]) {
+ if (typeof answer !=="string" || answer.trim().length ===0){
+  return "Answer is required.";
+ }
 
-export function validatePlayerName(name) {
-  throw new Error("TODO: validatePlayerName");
-}
+  if ( Array.isArray(options) && options.length > 0){
+     const normalizedOptions = options.map((opt) =>
+    typeof opt === "string" ? opt.trim().toLowerCase():"" );
+     if (!normalizedOptions.includes(answer.trim().toLowerCase())){
+      return "Answer must match one of the options.";
+     }
+    }
+     return"";
+  }
+    
+
+  export function validatePlayerName(name) {
+  if (typeof name !=="string"|| name.trim().length <2){
+    return "player name must be at least 2 characters.";
+  }
+  return"";
+ }
