@@ -5,5 +5,35 @@
    - #start must use var(--accent) as its background colour
    - visible rules for .active, .correct, .wrong and .invalid */
 :root {
-  --accent: #000000; /* TODO: your personal colour */
+  --accent: #1f4e79;
 }
+*{
+  box-sizing: border-box;
+}
+ body {
+margin: 0;
+font-family: Arial,sans-serif;
+ }
+ #start {
+background-color: var(--accent);
+color: #ffffff;
+ }
+ .active {
+border-color: var(--accent);
+font-weight: bold;
+ }
+ .correct {
+background-color: #d4edda;
+border-color: #155724;
+color:#155724
+ }
+ .wrong {
+background-color: #f8d7da;
+border-color: #721c24;
+color: #721c24;
+ }
+ .invalid {
+background-color: #fff3cd;
+border-color: #856404;
+color: #856404;
+ }
