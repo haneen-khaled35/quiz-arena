@@ -5,7 +5,7 @@
    - #start must use var(--accent) as its background colour
    - visible rules for .active, .correct, .wrong and .invalid */
 :root {
-  --accent: #1f4e79;
+  --accent:#0f766e;
 }
 *{
   box-sizing: border-box;
@@ -34,6 +34,8 @@ color: #721c24;
  }
  .invalid {
 background-color: #fff3cd;
-border-color: #856404;
+border:2px solid #856404;
 color: #856404;
+outline: 2px solid #856404;
+outline-offset: 2px;
  }
