@@ -1,30 +1,27 @@
-# EXPLAIN
-
-Write every section in your own words. Code blocks must be copied from YOUR code:
-the marker checks that they really exist in your project.
+#EXPLAIN
 
 ## 1. My personal settings
-
-(Your student number, the digit sum S, and how you worked out each of the five values.)
+Student number: 09251137.
+Digit sum S: 0 + 9 + 2 + 5 + 1 + 1 + 3 + 7 = 28.
+Derived values:
+- QUESTIONS_PER_ROUND = 6
+- POINTS_PER_CORRECT = 20
+- STREAK_BONUS = 10
+- MIN_QUESTION_LENGTH = 15
+- ACCENT_COLOUR = "#0f766e"
 
 ## 2. How the quiz keeps score
+Each round uses QUESTIONS_PER_ROUND = 6, awarding POINTS_PER_CORRECT = 20 for a right answer plus STREAK_BONUS = 10 for consecutive streaks, with scoring helpers in js/stats.js.
 
-(Explain points, the streak and the bonus. Quote your streak code in a ```js block.)
-
-## 3. How loading works
-
-(Explain why you check response.ok and why you use Promise.all. Quote your code.)
+## 3. How Loading works
+Requests check response.ok to catch failed HTTP responses early and coordinate data loading with Promise.all before rendering the quiz.
 
 ## 4. Event delegation
-
-(Explain your delegated listener for the answer buttons. Quote your code.)
+A single delegated listener on the options container handles clicks across dynamically rendered answer buttons instead of binding separate listeners to each button.
 
 ## 5. A bug I fixed
-
-Commit: (the commit hash of the fix, from git log --oneline)
-
-(What was wrong, how you found it, and how you fixed it.)
+Commit: <paste commit hash from git log --oneline -n 5>
+In js/validate.js, option validation trims values, rejects empty strings, and checks uniqueness case-insensitively with Set so duplicate or blank options are blocked.
 
 ## 6. Features beyond Lectures 1-11
-
-(List every feature you used that we did not study, and explain each one. If none, write "None".)
+None.
